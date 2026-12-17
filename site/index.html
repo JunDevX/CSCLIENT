@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="CounterClient — лаунчер для установки и запуска старых сборок Counter-Strike: Global Offensive. Ядро на Rust, сборки с серверов Steam.">
+  <title>CounterClient — старые сборки CS:GO</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="page-home">
+  <header class="site-header">
+    <a class="logo" href="/">
+      <img src="/assets/logo.svg" alt="" width="34" height="34">
+      <span class="logo-text">COUNTERCLIENT</span>
+    </a>
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a href="/news">Новости</a>
+      <a href="https://github.com/JunDevX/CSCLIENT/releases/latest">Скачать</a>
+      <a href="https://discord.gg/eA8yTy7JZ">Discord</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-badge">ZAPL Team · версия 0.1</div>
+      <h1>Старые сборки CS:GO —<br>в одном лаунчере</h1>
+      <p class="hero-text">
+        <strong>CounterClient</strong> устанавливает и запускает разные версии Counter-Strike: Global Offensive.
+        Оптимизированное ядро на Rust, тёмный интерфейс на WebView2, загрузка файлов через официальный SteamCMD
+        с серверов Steam.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/JunDevX/CSCLIENT/releases/latest">Скачать для Windows</a>
+        <a class="btn btn-ghost" href="/news">Новости и обновления</a>
+      </div>
+    </section>
+
+    <section class="features" aria-label="Возможности">
+      <article class="feature">
+        <h2>Rust внутри</h2>
+        <p>Компактное нативное ядро: проверка обновлений по SHA-256, работа со SteamCMD, запуск и контроль процесса игры.</p>
+      </article>
+      <article class="feature">
+        <h2>Подтверждённые сборки</h2>
+        <p>14 билдов 2014 года: от 12 марта (Build 211095) до 11 декабря (Build 469180). Список пополняется через <code>builds.json</code>.</p>
+      </article>
+      <article class="feature">
+        <h2>Новости в клиенте</h2>
+        <p>Лента <a href="/news">csclient.pages.dev/news</a> открывается прямо в главном окне лаунчера. Посты ведутся в одном файле <code>post.js</code>.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://github.com/JunDevX/CSCLIENT">Репозиторий</a>
+      <a href="https://discord.gg/eA8yTy7JZ">Discord</a>
+      <a href="/news">Новости</a>
+    </div>
+    <div class="footer-note">© 2026 ZAPL Team · сайт защищён Cloudflare</div>
+  </footer>
+</body>
+</html>

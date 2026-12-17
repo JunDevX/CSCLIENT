@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Новости и обновления CounterClient — лаунчера старых сборок CS:GO.">
+  <title>Новости — CounterClient</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="page-news">
+  <header class="site-header">
+    <a class="logo" href="/">
+      <img src="/assets/logo.svg" alt="" width="34" height="34">
+      <span class="logo-text">COUNTERCLIENT</span>
+      <span class="logo-divider">/</span>
+      <span class="logo-page">Новости</span>
+    </a>
+    <nav class="site-nav" aria-label="Навигация">
+      <a href="/">Главная</a>
+      <a href="https://github.com/JunDevX/CSCLIENT/releases/latest">Скачать</a>
+      <a href="https://discord.gg/eA8yTy7JZ">Discord</a>
+    </nav>
+  </header>
+
+  <main class="news-main">
+    <section class="news-hero">
+      <h1>Новости и обновления</h1>
+      <p>Апдейты клиента, информация о проекте и инструкции. Новые записи добавляются в <code>post.js</code>.</p>
+    </section>
+
+    <div class="news-toolbar" role="tablist" aria-label="Фильтр по флагам">
+      <button class="chip is-active" type="button" data-filter="all" role="tab" aria-selected="true">Все</button>
+      <button class="chip" type="button" data-filter="update" role="tab" aria-selected="false">Обновления</button>
+      <button class="chip" type="button" data-filter="post" role="tab" aria-selected="false">Посты</button>
+      <button class="chip" type="button" data-filter="info" role="tab" aria-selected="false">Инфо</button>
+      <button class="chip" type="button" data-filter="help" role="tab" aria-selected="false">Помощь</button>
+    </div>
+
+    <section class="post-list" id="post-list" aria-live="polite">
+      <div class="post-empty" id="post-empty" hidden>Постов пока нет.</div>
+    </section>
+
+    <section class="builds-section" aria-labelledby="builds-title">
+      <div class="section-head">
+        <h2 id="builds-title">Сборки в клиенте</h2>
+        <span class="section-note" id="builds-updated"></span>
+      </div>
+      <div class="builds-table-wrap">
+        <table class="builds-table">
+          <thead>
+            <tr>
+              <th scope="col">Дата выхода</th>
+              <th scope="col">Build ID</th>
+              <th scope="col">Депо́ты</th>
+              <th scope="col">Манифесты</th>
+              <th scope="col">SteamDB</th>
+            </tr>
+          </thead>
+          <tbody id="builds-body">
+            <tr><td colspan="5" class="builds-loading">Загрузка списка сборок…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://github.com/JunDevX/CSCLIENT">Репозиторий</a>
+      <a href="https://discord.gg/eA8yTy7JZ">Discord</a>
+      <a href="https://steamdb.info/app/730/patchnotes/">Патчи CS:GO на SteamDB</a>
+    </div>
+    <div class="footer-note">© 2026 ZAPL Team · сайт защищён Cloudflare</div>
+  </footer>
+
+  <script src="/post.js"></script>
+  <script src="/assets/news.js"></script>
+</body>
+</html>

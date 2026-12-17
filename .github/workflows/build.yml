@@ -1,0 +1,85 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "src-tauri/**"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node (Tauri CLI)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "src-tauri -> target"
+
+      - name: Install Tauri CLI
+        run: npm install --global "@tauri-apps/cli@^2"
+
+      - name: Build (Tauri, NSIS)
+        working-directory: src-tauri
+        run: tauri build
+
+      - name: Collect artifacts and hashes
+        shell: pwsh
+        run: |
+          $version = (Get-Content "src-tauri/tauri.conf.json" -Raw | ConvertFrom-Json).version
+          New-Item -ItemType Directory -Force dist | Out-Null
+
+          $setup = Get-ChildItem "src-tauri/target/release/bundle/nsis" -Filter "*-setup.exe" | Select-Object -First 1
+          if (-not $setup) { throw "NSIS installer not found" }
+          Copy-Item $setup.FullName (Join-Path "dist" $setup.Name)
+
+          $portable = @(
+            "src-tauri/target/release/CounterClient.exe",
+            "src-tauri/target/release/counterclient.exe"
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $portable) { throw "Portable exe not found" }
+          Copy-Item $portable "dist/CounterClient_${version}_x64-portable.exe"
+
+          $lines = Get-ChildItem dist -File | Where-Object { $_.Name -ne "SHA256SUMS.txt" } | Sort-Object Name | ForEach-Object {
+            "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name
+          }
+          Set-Content -Path "dist/SHA256SUMS.txt" -Value $lines -Encoding ascii
+
+          Get-ChildItem dist | Format-Table Name, Length
+          "VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Publish GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v$env:VERSION"
+          $files = Get-ChildItem dist -File | ForEach-Object { $_.FullName }
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "Release $tag exists — updating assets"
+            gh release upload $tag @files --clobber
+          } else {
+            gh release create $tag @files --title "CounterClient $tag" --target "${{ github.sha }}" --notes "CounterClient $tag — сборка из GitHub Actions. Список изменений и новости: https://csclient.pages.dev/news"
+          }
+          if ($LASTEXITCODE -ne 0) { throw "Failed to publish release $tag" }

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>CounterClient</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar-wrap">
+      <div class="topbar">
+        <div class="brand">
+          <span class="brand-mark" id="brand-mark" aria-hidden="true"></span>
+          <div class="brand-text">
+            <span class="brand-name">COUNTERCLIENT</span>
+            <span class="brand-sub">ZAPL Team</span>
+          </div>
+          <span class="version-pill" id="version-pill">v0.1.0</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-btn" id="btn-check-updates" type="button">
+            <span class="ico" data-icon="refresh"></span>
+            <span>Проверить обновления</span>
+          </button>
+          <button class="ghost-btn" id="btn-settings" type="button">
+            <span class="ico" data-icon="sliders"></span>
+            <span>Параметры</span>
+          </button>
+        </div>
+      </div>
+      <div class="top-status" id="top-status" hidden>
+        <span class="top-status-text" id="top-status-text"></span>
+        <span class="top-status-bar"><span class="top-status-fill" id="top-status-fill"></span></span>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="news-slot" id="news-slot" aria-label="Новости CounterClient">
+        <div class="news-placeholder" id="news-placeholder">
+          <span class="ico news-placeholder-ico" data-icon="news"></span>
+          <div class="news-placeholder-title">Новости CounterClient</div>
+          <div class="news-placeholder-text">Загружаем csclient.pages.dev/news…</div>
+          <button class="link-btn" id="news-open-external" type="button">
+            <span class="ico" data-icon="external"></span>
+            <span>Открыть в браузере</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="info-block" id="info-block" aria-live="polite">
+        <div class="info-main">
+          <div class="info-kicker">Выбранная сборка</div>
+          <div class="info-title" id="info-title">—</div>
+          <div class="info-meta" id="info-meta">Список сборок загружается…</div>
+        </div>
+        <div class="info-side">
+          <span class="state-badge" id="info-badge" data-state="none">НЕ УСТАНОВЛЕНА</span>
+        </div>
+        <div class="info-progress" id="info-progress" hidden>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="progress-text" id="progress-text"></div>
+        </div>
+        <div class="info-notice" id="info-notice" hidden></div>
+      </section>
+    </main>
+
+    <footer class="dock" id="dock">
+      <div class="dock-field dock-nick">
+        <label class="field-label" for="nickname">Ваш никнейм</label>
+        <div class="input-wrap">
+          <span class="ico input-ico" data-icon="user"></span>
+          <input id="nickname" type="text" lang="en" inputmode="latin" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32" placeholder="Player">
+        </div>
+      </div>
+      <div class="dock-field dock-build">
+        <span class="field-label" id="build-field-label">Выберите билд</span>
+        <div class="select" id="build-select">
+          <button class="select-btn" id="build-select-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="build-field-label build-select-value">
+            <span class="select-value" id="build-select-value">Загрузка…</span>
+            <span class="ico select-chevron" data-icon="chevron"></span>
+          </button>
+          <ul class="select-list" id="build-select-list" role="listbox" aria-labelledby="build-field-label" hidden></ul>
+        </div>
+      </div>
+      <button class="action-btn" id="action-btn" type="button" data-variant="install">
+        <span class="ico action-ico" id="action-icon"></span>
+        <span class="action-label" id="action-label">УСТАНОВИТЬ</span>
+      </button>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <header class="modal-head">
+        <div class="modal-title">
+          <span class="ico modal-title-ico" data-icon="sliders"></span>
+          <h2 id="settings-title">Параметры</h2>
+        </div>
+        <button class="icon-btn" id="settings-close" type="button" aria-label="Закрыть параметры">
+          <span class="ico" data-icon="x"></span>
+        </button>
+      </header>
+      <div class="modal-body">
+        <label class="check-row is-disabled" for="opt-bypass" title="Опция пока недоступна">
+          <input type="checkbox" id="opt-bypass" disabled>
+          <span class="check-box" aria-hidden="true"></span>
+          <span class="check-text">
+            <span class="check-title">Обход Steam Require</span>
+            <span class="check-desc">Пока недоступно — опция появится в следующих обновлениях</span>
+          </span>
+          <span class="ico check-lock" data-icon="lock"></span>
+        </label>
+        <div class="about-rows">
+          <div class="about-row"><span>Версия клиента</span><span class="about-value" id="about-version">0.1.0</span></div>
+          <div class="about-row"><span>Автор</span><span class="about-value">ZAPL Team</span></div>
+          <div class="about-row"><span>Ядро</span><span class="about-value">Rust · WebView2</span></div>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <button class="link-btn" type="button" data-link="repo">
+          <span class="ico" data-icon="repo"></span>
+          <span>Репозиторий</span>
+          <span class="ico link-arrow" data-icon="external"></span>
+        </button>
+        <button class="link-btn" type="button" data-link="discord">
+          <span class="ico" data-icon="discord"></span>
+          <span>Discord</span>
+          <span class="ico link-arrow" data-icon="external"></span>
+        </button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

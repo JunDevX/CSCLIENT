@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CounterClient",
+  "version": "0.1.0",
+  "identifier": "dev.csclient.counterclient",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "windows": [],
+    "withGlobalTauri": true,
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "ZAPL Team",
+    "copyright": "© 2026 ZAPL Team",
+    "category": "Utility",
+    "shortDescription": "CounterClient — установщик старых сборок CS:GO",
+    "longDescription": "CounterClient — лаунчер для установки и запуска старых сборок Counter-Strike: Global Offensive. Ядро на Rust, интерфейс на WebView2, загрузка сборок через официальный SteamCMD с серверов Steam.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["Russian", "English"],
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}

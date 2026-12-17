@@ -1,0 +1,12 @@
+/target/
+/src-tauri/target/
+/src-tauri/gen/
+/src-tauri/.tauri/
+node_modules/
+dist/
+.gigatool/
+.multitool/
+*.log
+*.pdb
+Thumbs.db
+.DS_Store
